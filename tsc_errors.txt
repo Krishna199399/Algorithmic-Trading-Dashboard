@@ -1,0 +1,28 @@
+﻿src/components/LivePortfolioCard.tsx(23,11): error TS2339: Property 'connected' does not exist on type 'UseWebSocketReturn'.
+src/components/LivePortfolioCard.tsx(23,22): error TS2339: Property 'on' does not exist on type 'UseWebSocketReturn'.
+src/components/LivePortfolioCard.tsx(23,26): error TS2339: Property 'off' does not exist on type 'UseWebSocketReturn'.
+src/components/LivePortfolioCard.tsx(23,31): error TS2339: Property 'subscribeToPortfolio' does not exist on type 'UseWebSocketReturn'.
+src/components/LivePortfolioCard.tsx(162,11): error TS2339: Property 'connected' does not exist on type 'UseWebSocketReturn'.
+src/components/LivePortfolioCard.tsx(162,22): error TS2339: Property 'on' does not exist on type 'UseWebSocketReturn'.
+src/components/LivePortfolioCard.tsx(162,26): error TS2339: Property 'off' does not exist on type 'UseWebSocketReturn'.
+src/components/LivePortfolioCard.tsx(162,31): error TS2339: Property 'subscribeToPortfolio' does not exist on type 'UseWebSocketReturn'.
+src/contexts/WebSocketContext.tsx(23,34): error TS2554: Expected 0 arguments, but got 1.
+src/contexts/WebSocketContext.tsx(26,32): error TS2740: Type 'UseWebSocketReturn' is missing the following properties from type 'WebSocketContextType': connected, connecting, socket, connect, and 8 more.
+src/features/admin/pages/StrategyManagement.tsx(4,38): error TS6133: 'Eye' is declared but its value is never read.
+src/features/admin/pages/TradeMonitoring.tsx(4,22): error TS6133: 'TrendingDown' is declared but its value is never read.
+src/features/admin/pages/UserManagement.tsx(4,18): error TS6133: 'Edit' is declared but its value is never read.
+src/features/advanced-orders/components/BracketOrderModal.tsx(37,9): error TS2322: Type '"CNC" | "MIS" | "NRML"' is not assignable to type '"MIS" | "NRML"'.
+  Type '"CNC"' is not assignable to type '"MIS" | "NRML"'.
+src/features/advanced-orders/components/CoverOrderModal.tsx(34,9): error TS2353: Object literal may only specify known properties, and 'orderType' does not exist in type '{ symbol: string; exchange: string; quantity: number; price?: number | undefined; stopLossPrice: number; transactionType: "BUY" | "SELL"; }'.
+src/features/advanced-orders/pages/AdvancedOrdersPage.tsx(12,10): error TS6133: 'error' is declared but its value is never read.
+src/features/deployment/pages/DeploymentDashboard.tsx(4,1): error TS6133: 'Link' is declared but its value is never read.
+src/features/paper-trading/pages/PaperTradingPage.tsx(2,16): error TS6133: 'TrendingUp' is declared but its value is never read.
+src/features/paper-trading/pages/PaperTradingPage.tsx(2,28): error TS6133: 'TrendingDown' is declared but its value is never read.
+src/features/strategies/pages/StrategiesPage.tsx(2,73): error TS6133: 'Square' is declared but its value is never read.
+src/features/strategies/pages/StrategyTemplatesPage.tsx(23,20): error TS2339: Property 'success' does not exist on type 'AxiosResponse<any, any, {}>'.
+src/features/strategies/pages/StrategyTemplatesPage.tsx(49,20): error TS2339: Property 'success' does not exist on type 'AxiosResponse<any, any, {}>'.
+src/features/strategies/pages/StrategyTemplatesPage.tsx(53,24): error TS2339: Property 'message' does not exist on type 'AxiosResponse<any, any, {}>'.
+src/features/subscription/pages/PricingPage.tsx(2,17): error TS6133: 'Zap' is declared but its value is never read.
+src/hooks/useWebSocket.ts(27,11): error TS2339: Property 'token' does not exist on type 'AuthState'.
+src/pages/LandingPage.tsx(19,3): error TS6133: 'Smartphone' is declared but its value is never read.
+src/pages/LandingPage.tsx(27,29): error TS6133: 'planName' is declared but its value is never read.

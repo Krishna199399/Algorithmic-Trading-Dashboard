@@ -1,0 +1,28 @@
+﻿src/components/LivePortfolioCard.tsx(23,11): error TS2339: Property 'connected' does not exist on type 'UseWebSocketReturn'.
+src/components/LivePortfolioCard.tsx(23,22): error TS2339: Property 'on' does not exist on type 'UseWebSocketReturn'.
+src/components/LivePortfolioCard.tsx(23,26): error TS2339: Property 'off' does not exist on type 'UseWebSocketReturn'.
+src/components/LivePortfolioCard.tsx(23,31): error TS2339: Property 'subscribeToPortfolio' does not exist on type 'UseWebSocketReturn'.
+src/components/LivePortfolioCard.tsx(162,11): error TS2339: Property 'connected' does not exist on type 'UseWebSocketReturn'.
+src/components/LivePortfolioCard.tsx(162,22): error TS2339: Property 'on' does not exist on type 'UseWebSocketReturn'.
+src/components/LivePortfolioCard.tsx(162,26): error TS2339: Property 'off' does not exist on type 'UseWebSocketReturn'.
+src/components/LivePortfolioCard.tsx(162,31): error TS2339: Property 'subscribeToPortfolio' does not exist on type 'UseWebSocketReturn'.
+src/components/WebSocketIndicator.tsx(10,11): error TS2339: Property 'connected' does not exist on type 'UseWebSocketReturn'.
+src/components/WebSocketIndicator.tsx(10,22): error TS2339: Property 'connecting' does not exist on type 'UseWebSocketReturn'.
+src/components/WebSocketIndicator.tsx(10,41): error TS2339: Property 'connect' does not exist on type 'UseWebSocketReturn'.
+src/components/WebSocketIndicator.tsx(53,11): error TS2339: Property 'connected' does not exist on type 'UseWebSocketReturn'.
+src/components/WebSocketIndicator.tsx(53,22): error TS2339: Property 'connecting' does not exist on type 'UseWebSocketReturn'.
+src/components/WebSocketIndicator.tsx(85,11): error TS2339: Property 'connected' does not exist on type 'UseWebSocketReturn'.
+src/components/WebSocketIndicator.tsx(85,22): error TS2339: Property 'connecting' does not exist on type 'UseWebSocketReturn'.
+src/components/WebSocketIndicator.tsx(85,41): error TS2339: Property 'connect' does not exist on type 'UseWebSocketReturn'.
+src/features/advanced-orders/components/BracketOrderModal.tsx(37,9): error TS2322: Type '"CNC" | "MIS" | "NRML"' is not assignable to type '"MIS" | "NRML"'.
+  Type '"CNC"' is not assignable to type '"MIS" | "NRML"'.
+src/features/advanced-orders/components/CoverOrderModal.tsx(34,9): error TS2353: Object literal may only specify known properties, and 'orderType' does not exist in type '{ symbol: string; exchange: string; quantity: number; price?: number | undefined; stopLossPrice: number; transactionType: "BUY" | "SELL"; }'.
+src/features/subscription/pages/PricingPage.tsx(2,17): error TS6133: 'Zap' is declared but its value is never read.
+src/hooks/useMarketData.ts(18,11): error TS2339: Property 'connected' does not exist on type 'UseWebSocketReturn'.
+src/hooks/useMarketData.ts(18,22): error TS2339: Property 'on' does not exist on type 'UseWebSocketReturn'.
+src/hooks/useMarketData.ts(18,26): error TS2339: Property 'off' does not exist on type 'UseWebSocketReturn'.
+src/hooks/useMarketData.ts(18,31): error TS2339: Property 'subscribeToMarket' does not exist on type 'UseWebSocketReturn'.
+src/hooks/useMarketData.ts(18,50): error TS2339: Property 'unsubscribeFromMarket' does not exist on type 'UseWebSocketReturn'.
+src/hooks/useNotifications.ts(18,11): error TS2339: Property 'connected' does not exist on type 'UseWebSocketReturn'.
+src/hooks/useNotifications.ts(18,22): error TS2339: Property 'on' does not exist on type 'UseWebSocketReturn'.
+src/hooks/useNotifications.ts(18,26): error TS2339: Property 'off' does not exist on type 'UseWebSocketReturn'.

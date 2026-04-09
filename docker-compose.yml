@@ -1,0 +1,96 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: algotrading-postgres
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: Krishna@2004
+      POSTGRES_DB: algotrading
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    container_name: algotrading-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend-saas:
+    build:
+      context: ./backend-saas
+      dockerfile: Dockerfile
+    container_name: algotrading-backend-saas
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=development
+      - DATABASE_URL=postgresql://postgres:Krishna@2004@postgres:5432/algotrading
+      - REDIS_URL=redis://redis:6379
+      - JWT_SECRET=your-super-secret-jwt-key-change-in-production
+      - TRADING_ENGINE_URL=http://backend-trading:8080
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    volumes:
+      - ./backend-saas:/app
+      - /app/node_modules
+    command: npm run start:dev
+
+  backend-trading:
+    build:
+      context: ./backend-trading
+      dockerfile: Dockerfile
+    container_name: algotrading-backend-trading
+    ports:
+      - "8080:8080"
+    environment:
+      - ENV=development
+      - DATABASE_URL=postgresql://postgres:postgres@postgres:5432/algotrading
+      - REDIS_URL=redis://redis:6379
+      - PORT=8080
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    volumes:
+      - ./backend-trading:/app
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile.dev
+    container_name: algotrading-frontend
+    ports:
+      - "5173:5173"
+    environment:
+      - VITE_API_URL=http://localhost:3000/api
+      - VITE_WS_URL=ws://localhost:3000
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    depends_on:
+      - backend-saas
+    command: npm run dev
+
+volumes:
+  postgres_data:
+  redis_data:

@@ -1,0 +1,213 @@
+syntax = "proto3";
+
+package trading;
+
+option go_package = "github.com/algotrading/trading-engine/proto";
+
+// Trading Service
+service TradingService {
+  // Strategy execution
+  rpc ExecuteStrategy(ExecuteStrategyRequest) returns (ExecuteStrategyResponse);
+  
+  // Backtesting
+  rpc RunBacktest(RunBacktestRequest) returns (stream BacktestProgress);
+  rpc GetBacktestResults(GetBacktestResultsRequest) returns (BacktestResultsResponse);
+  
+  // Order management
+  rpc PlaceOrder(PlaceOrderRequest) returns (PlaceOrderResponse);
+  rpc CancelOrder(CancelOrderRequest) returns (CancelOrderResponse);
+  rpc GetOrder(GetOrderRequest) returns (OrderResponse);
+  
+  // Market data
+  rpc GetMarketData(GetMarketDataRequest) returns (MarketDataResponse);
+  
+  // Risk management
+  rpc CheckRisk(CheckRiskRequest) returns (CheckRiskResponse);
+  rpc CalculatePositionSize(PositionSizeRequest) returns (PositionSizeResponse);
+  
+  // Health check
+  rpc HealthCheck(HealthCheckRequest) returns (HealthCheckResponse);
+}
+
+// Health Check
+message HealthCheckRequest {}
+
+message HealthCheckResponse {
+  string status = 1;
+  string version = 2;
+  int64 timestamp = 3;
+}
+
+// Strategy Execution
+message ExecuteStrategyRequest {
+  string strategy_id = 1;
+  string symbol = 2;
+  repeated OHLCV market_data = 3;
+}
+
+message ExecuteStrategyResponse {
+  Signal signal = 1;
+  string error = 2;
+}
+
+message Signal {
+  string symbol = 1;
+  string action = 2;
+  double price = 3;
+  double quantity = 4;
+  int64 timestamp = 5;
+  string reason = 6;
+}
+
+// Backtesting
+message RunBacktestRequest {
+  string backtest_id = 1;
+  string strategy_id = 2;
+  int64 start_date = 3;
+  int64 end_date = 4;
+  double initial_capital = 5;
+  repeated string symbols = 6;
+  repeated OHLCV market_data = 7;
+}
+
+message BacktestProgress {
+  string backtest_id = 1;
+  int32 progress = 2;
+  string status = 3;
+  string message = 4;
+}
+
+message GetBacktestResultsRequest {
+  string backtest_id = 1;
+}
+
+message BacktestResultsResponse {
+  BacktestResult result = 1;
+  string error = 2;
+}
+
+message BacktestResult {
+  string backtest_id = 1;
+  int32 total_trades = 2;
+  int32 winning_trades = 3;
+  int32 losing_trades = 4;
+  double win_rate = 5;
+  double total_pnl = 6;
+  double total_return = 7;
+  double sharpe_ratio = 8;
+  double max_drawdown = 9;
+  double profit_factor = 10;
+  double avg_win = 11;
+  double avg_loss = 12;
+  repeated EquityPoint equity_curve = 13;
+}
+
+message EquityPoint {
+  int64 date = 1;
+  double equity = 2;
+}
+
+// Order Management
+message PlaceOrderRequest {
+  string portfolio_id = 1;
+  string strategy_id = 2;
+  string symbol = 3;
+  string side = 4;
+  string type = 5;
+  double quantity = 6;
+  double limit_price = 7;
+  double stop_price = 8;
+  string time_in_force = 9;
+}
+
+message PlaceOrderResponse {
+  Order order = 1;
+  string error = 2;
+}
+
+message CancelOrderRequest {
+  string order_id = 1;
+}
+
+message CancelOrderResponse {
+  bool success = 1;
+  string error = 2;
+}
+
+message GetOrderRequest {
+  string order_id = 1;
+}
+
+message OrderResponse {
+  Order order = 1;
+  string error = 2;
+}
+
+message Order {
+  string id = 1;
+  string portfolio_id = 2;
+  string symbol = 3;
+  string side = 4;
+  string type = 5;
+  double quantity = 6;
+  double filled_quantity = 7;
+  double limit_price = 8;
+  double avg_fill_price = 9;
+  string status = 10;
+  int64 created_at = 11;
+}
+
+// Market Data
+message GetMarketDataRequest {
+  string symbol = 1;
+  string timeframe = 2;
+  int64 start_date = 3;
+  int64 end_date = 4;
+}
+
+message MarketDataResponse {
+  repeated OHLCV data = 1;
+  string error = 2;
+}
+
+message OHLCV {
+  int64 timestamp = 1;
+  double open = 2;
+  double high = 3;
+  double low = 4;
+  double close = 5;
+  double volume = 6;
+}
+
+// Risk Management
+message CheckRiskRequest {
+  string order_id = 1;
+  string portfolio_id = 2;
+}
+
+message CheckRiskResponse {
+  bool passed = 1;
+  string reason = 2;
+  RiskMetrics metrics = 3;
+}
+
+message RiskMetrics {
+  double current_risk = 1;
+  double portfolio_value = 2;
+  double available_capital = 3;
+  double daily_pnl = 4;
+  double current_drawdown = 5;
+}
+
+message PositionSizeRequest {
+  double price = 1;
+  double risk_percent = 2;
+  double stop_loss = 3;
+  double capital = 4;
+}
+
+message PositionSizeResponse {
+  double quantity = 1;
+  double position_value = 2;
+  double risk_amount = 3;
+}

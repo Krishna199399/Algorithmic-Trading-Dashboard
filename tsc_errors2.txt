@@ -1,0 +1,7 @@
+﻿src/features/advanced-orders/pages/AdvancedOrdersPage.tsx(28,14): error TS1003: Identifier expected.
+src/features/advanced-orders/pages/AdvancedOrdersPage.tsx(29,15): error TS1003: Identifier expected.
+src/features/advanced-orders/pages/AdvancedOrdersPage.tsx(30,28): error TS1109: Expression expected.
+src/features/advanced-orders/pages/AdvancedOrdersPage.tsx(32,13): error TS1003: Identifier expected.
+src/features/advanced-orders/pages/AdvancedOrdersPage.tsx(47,14): error TS1003: Identifier expected.
+src/features/advanced-orders/pages/AdvancedOrdersPage.tsx(48,13): error TS1003: Identifier expected.
+src/features/advanced-orders/pages/AdvancedOrdersPage.tsx(48,14): error TS1135: Argument expression expected.

@@ -1,0 +1,12 @@
+﻿src/api/live-trading.api.ts(1,27): error TS2307: Cannot find module './apiClient' or its corresponding type declarations.
+src/api/live-trading.api.ts(17,54): error TS7006: Parameter 'r' implicitly has an 'any' type.
+src/api/live-trading.api.ts(20,48): error TS7006: Parameter 'r' implicitly has an 'any' type.
+src/api/live-trading.api.ts(23,55): error TS7006: Parameter 'r' implicitly has an 'any' type.
+src/api/live-trading.api.ts(26,61): error TS7006: Parameter 'r' implicitly has an 'any' type.
+src/api/live-trading.api.ts(29,51): error TS7006: Parameter 'r' implicitly has an 'any' type.
+src/api/live-trading.api.ts(32,75): error TS7006: Parameter 'r' implicitly has an 'any' type.
+src/api/live-trading.api.ts(37,13): error TS7006: Parameter 'r' implicitly has an 'any' type.
+src/api/live-trading.api.ts(40,51): error TS7006: Parameter 'r' implicitly has an 'any' type.
+src/api/live-trading.api.ts(45,13): error TS7006: Parameter 'r' implicitly has an 'any' type.
+src/features/live-trading/components/ActiveOrdersWidget.tsx(27,61): error TS2554: Expected 0 arguments, but got 1.
+src/features/live-trading/components/LivePositionsMonitor.tsx(31,45): error TS2551: Property 'getLivePositions' does not exist on type '{ placeOrder: (data: PlaceOrderRequest) => any; getOrders: () => any; getActiveOrders: () => any; cancelOrder: (orderId: string) => any; getPositions: () => any; closePosition: (positionId: string) => any; getMargin: (symbol: string, qty: number, side: string, product?: string) => any; getWatchlist: () => any; getRi...'. Did you mean 'getPositions'?
