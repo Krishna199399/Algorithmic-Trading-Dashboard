@@ -11,7 +11,6 @@
 ### Terminal 1: Golang Trading Engine (Port 50051)
 ```bash
 cd backend-trading
-.\trading-engine.exe
 ```
 
 **Expected Output:**

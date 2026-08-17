@@ -1,7 +1,7 @@
 import axios, { AxiosError, InternalAxiosRequestConfig } from 'axios';
 
 const apiClient = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || 'http://localhost:3000/api',
+  baseURL: import.meta.env.VITE_API_URL && import.meta.env.VITE_API_URL.includes('localhost') ? `http://${window.location.hostname}:3000/api` : import.meta.env.VITE_API_URL,
   timeout: 30000,
   headers: {
     'Content-Type': 'application/json',
@@ -38,8 +38,9 @@ apiClient.interceptors.response.use(
       try {
         const refreshToken = localStorage.getItem('refreshToken');
         if (refreshToken) {
-          const response = await axios.post(
-            `${import.meta.env.VITE_API_URL || 'http://localhost:3000/api'}/auth/refresh`,
+            const baseUrl = import.meta.env.VITE_API_URL && import.meta.env.VITE_API_URL.includes('localhost') ? `http://${window.location.hostname}:3000/api` : import.meta.env.VITE_API_URL;
+            const response = await axios.post(
+              `${baseUrl}/auth/refresh`,
             { refreshToken }
           );
 
